@@ -1,0 +1,132 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="12dp">
+
+    <!-- Header: ☰  ELSA AI  Stop ⚙ -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:id="@+id/menu" android:layout_width="44dp" android:layout_height="44dp"
+            android:gravity="center" android:text="☰" android:textColor="@color/text" android:textSize="22sp"
+            android:contentDescription="Menu" android:clickable="true" android:focusable="true" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:gravity="center" android:text="@string/app_name" android:textColor="@color/text"
+            android:textSize="20sp" android:letterSpacing="0.15" />
+        <TextView android:id="@+id/stop" android:layout_width="wrap_content" android:layout_height="44dp"
+            android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp"
+            android:text="⏹ Stop" android:textColor="@color/muted" android:textSize="14sp"
+            android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/settings" android:layout_width="44dp" android:layout_height="44dp"
+            android:gravity="center" android:text="⚙️" android:textSize="20sp"
+            android:contentDescription="Settings" android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+
+        <!-- HOME page -->
+        <ScrollView android:id="@+id/homePage" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:fillViewport="true">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:paddingBottom="8dp">
+
+                <com.elsa.ai.ui.AvatarView android:id="@+id/avatar" android:layout_width="match_parent"
+                    android:layout_height="190dp" android:layout_marginTop="8dp" />
+
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:text="Hello, I'm ELSA"
+                    android:textColor="@color/text" android:textSize="24sp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:layout_marginTop="4dp" android:text="How can I help you today?"
+                    android:textColor="@color/muted" android:textSize="15sp" />
+                <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center" android:layout_marginTop="6dp" android:textColor="@color/cyan" />
+
+                <!-- Tiles row 1 -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp" android:orientation="horizontal">
+                    <TextView android:id="@+id/tileImage" android:layout_width="0dp" android:layout_height="96dp"
+                        android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_field"
+                        android:gravity="center" android:text="🎨\nCreate Image" android:textColor="@color/text"
+                        android:textSize="15sp" android:clickable="true" android:focusable="true" />
+                    <TextView android:id="@+id/tileCode" android:layout_width="0dp" android:layout_height="96dp"
+                        android:layout_weight="1" android:layout_marginStart="6dp" android:background="@drawable/bg_field"
+                        android:gravity="center" android:text="💻\nCoding &amp; Test" android:textColor="@color/text"
+                        android:textSize="15sp" android:clickable="true" android:focusable="true" />
+                </LinearLayout>
+
+                <!-- Tiles row 2 -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:orientation="horizontal">
+                    <TextView android:id="@+id/tileScreen" android:layout_width="0dp" android:layout_height="96dp"
+                        android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/bg_field"
+                        android:gravity="center" android:text="🖥️\nScreen Control" android:textColor="@color/text"
+                        android:textSize="15sp" android:clickable="true" android:focusable="true" />
+                    <TextView android:id="@+id/tileCall" android:layout_width="0dp" android:layout_height="96dp"
+                        android:layout_weight="1" android:layout_marginStart="6dp" android:background="@drawable/bg_field"
+                        android:gravity="center" android:text="📞\nAI Call Live" android:textColor="@color/text"
+                        android:textSize="15sp" android:clickable="true" android:focusable="true" />
+                </LinearLayout>
+
+                <!-- Super Agent -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" android:background="@drawable/bg_field"
+                    android:gravity="center_vertical" android:orientation="horizontal"
+                    android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:text="🤖 Super Agent" android:textColor="@color/text" android:textSize="16sp" />
+                    <Switch android:id="@+id/superAgent" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:contentDescription="Super Agent" />
+                </LinearLayout>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp" android:paddingStart="6dp"
+                    android:text="Super Agent चालू = फ़ोन की स्क्रीन पर टैप/टाइप करने की अनुमति (हर बार पूछकर)"
+                    android:textColor="@color/muted" android:textSize="12sp" />
+                <TextView android:id="@+id/shareBtn" android:layout_width="match_parent" android:layout_height="56dp"
+                    android:layout_marginTop="12dp" android:background="@drawable/bg_field" android:gravity="center"
+                    android:text="📲 Start Screen Share" android:textColor="@color/text" android:textSize="16sp"
+                    android:clickable="true" android:focusable="true" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- CHAT page -->
+        <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone">
+            <LinearLayout android:id="@+id/chat" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+    </FrameLayout>
+
+    <!-- Input bar: 📎 📷 [Ask ELSA...] 🎙️ ➤ -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:background="@drawable/bg_field"
+        android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="6dp" android:paddingEnd="6dp">
+        <TextView android:id="@+id/attach" android:layout_width="40dp" android:layout_height="48dp"
+            android:gravity="center" android:text="📎" android:textSize="20sp"
+            android:contentDescription="Attach" android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/camera" android:layout_width="40dp" android:layout_height="48dp"
+            android:gravity="center" android:text="📷" android:textSize="20sp"
+            android:contentDescription="Camera" android:clickable="true" android:focusable="true" />
+        <EditText android:id="@+id/input" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@null" android:padding="10dp" android:maxLines="4"
+            android:inputType="textCapSentences|textMultiLine" android:hint="Ask ELSA..."
+            android:textColor="@color/text" android:textColorHint="@color/muted" />
+        <TextView android:id="@+id/mic" android:layout_width="44dp" android:layout_height="48dp"
+            android:gravity="center" android:text="🎙️" android:textSize="22sp"
+            android:contentDescription="@string/mic" android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/send" android:layout_width="44dp" android:layout_height="48dp"
+            android:gravity="center" android:text="➤" android:textColor="@color/cyan" android:textSize="22sp"
+            android:contentDescription="@string/send" android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+
+    <!-- Bottom navigation -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:orientation="horizontal">
+        <TextView android:id="@+id/navHome" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:gravity="center" android:text="🏠 Home" android:textColor="@color/cyan" android:textSize="14sp"
+            android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/navChat" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:gravity="center" android:text="💬 Chat" android:textColor="@color/muted" android:textSize="14sp"
+            android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/navProfile" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1"
+            android:gravity="center" android:text="👤 Profile" android:textColor="@color/muted" android:textSize="14sp"
+            android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+</LinearLayout>

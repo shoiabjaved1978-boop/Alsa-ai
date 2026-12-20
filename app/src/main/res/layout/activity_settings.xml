@@ -1,0 +1,59 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+<TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="GEMINI CONNECTION" />
+<Switch android:id="@+id/useBackend" style="@style/Field" android:text="Use my secure backend (recommended)" android:paddingTop="10dp" />
+<EditText android:id="@+id/apiKey" style="@style/Field" android:hint="Gemini API key (direct mode)" android:inputType="textPassword" />
+<EditText android:id="@+id/backendUrl" style="@style/Field" android:hint="Backend URL (https://…)" android:inputType="textUri" />
+<EditText android:id="@+id/backendToken" style="@style/Field" android:hint="Backend access token" android:inputType="textPassword" />
+<EditText android:id="@+id/model" style="@style/Field" android:hint="Model ID" android:inputType="text" />
+<Switch android:id="@+id/other" style="@style/Field" android:text="Use another provider (OpenAI-compatible)" android:paddingTop="10dp" />
+<EditText android:id="@+id/otherUrl" style="@style/Field" android:hint="Provider base URL, e.g. https://openrouter.ai/api/v1" android:inputType="textUri" />
+<EditText android:id="@+id/otherKey" style="@style/Field" android:hint="Other provider API key" android:inputType="textPassword" />
+<EditText android:id="@+id/otherModel" style="@style/Field" android:hint="Other provider model ID" android:inputType="text" />
+<Button android:id="@+id/loadModels" style="@style/Action" android:text="Choose from available models" />
+<Button android:id="@+id/connect" style="@style/Action" android:text="Save and connect" />
+<Button android:id="@+id/test" style="@style/Action" android:text="Test connection" />
+<Button android:id="@+id/disconnect" style="@style/Action" android:text="Disconnect and erase key" />
+<TextView android:id="@+id/connStatus" style="@style/Field" />
+<TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="PERSONALITY AND BEHAVIOUR" />
+<Spinner android:id="@+id/personality" style="@style/Field" />
+<Spinner android:id="@+id/length" style="@style/Field" />
+<Spinner android:id="@+id/thinking" style="@style/Field" />
+<EditText android:id="@+id/instructions" style="@style/Field" android:hint="Extra instructions for ELSA" android:inputType="textMultiLine" />
+<EditText android:id="@+id/userName" style="@style/Field" android:hint="What should ELSA call you?" android:inputType="text" />
+<TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="LANGUAGE AND VOICE" />
+<Spinner android:id="@+id/language" style="@style/Field" />
+<Spinner android:id="@+id/voice" style="@style/Field" />
+<Button android:id="@+id/testVoice" style="@style/Action" android:text="Test voice" />
+<Switch android:id="@+id/speak" style="@style/Field" android:text="Speak replies" android:paddingTop="10dp" />
+<Switch android:id="@+id/continuous" style="@style/Field" android:text="Continuous conversation (app open)" android:paddingTop="10dp" />
+<Switch android:id="@+id/wake" style="@style/Field" android:text="Wake word “Elsa” (app open)" android:paddingTop="10dp" />
+<Switch android:id="@+id/background" style="@style/Field" android:text="Keep listening in background (needs microphone)" android:paddingTop="10dp" />
+<TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SCREEN CONTROL" />
+<Switch android:id="@+id/screen" style="@style/Field" android:text="Allow screen control (sends screen content to Gemini)" android:paddingTop="10dp" />
+<Switch android:id="@+id/askAll" style="@style/Field" android:text="Ask before every tap and text entry" android:paddingTop="10dp" />
+<Button android:id="@+id/accessibility" style="@style/Action" android:text="Open Accessibility settings" />
+<TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="PERMISSIONS" />
+<Button android:id="@+id/permMic" style="@style/Action" android:text="Allow microphone" />
+<Button android:id="@+id/permCamera" style="@style/Action" android:text="Allow camera" />
+<Button android:id="@+id/permCalendar" style="@style/Action" android:text="Allow calendar reading" />
+<Button android:id="@+id/permNotify" style="@style/Action" android:text="Allow reminder notifications" />
+<Button android:id="@+id/folder" style="@style/Action" android:text="Choose ELSA workspace folder" />
+<TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="APP BUILDING (GITHUB)" />
+<EditText android:id="@+id/githubRepo" style="@style/Field" android:hint="Repository, e.g. yourname/my-app" android:inputType="textUri" />
+<EditText android:id="@+id/githubToken" style="@style/Field" android:hint="GitHub token" android:inputType="textPassword" />
+<TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="TERMUX" />
+<Switch android:id="@+id/termux" style="@style/Field" android:text="Let ELSA run commands in Termux (asks every time)" android:paddingTop="10dp" />
+<Button android:id="@+id/permTermux" style="@style/Action" android:text="Allow Termux commands" />
+<TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="MEMORY" />
+<Switch android:id="@+id/memory" style="@style/Field" android:text="Let ELSA remember things about me" android:paddingTop="10dp" />
+<Button android:id="@+id/viewMemory" style="@style/Action" android:text="View or erase memories" />
+<Button android:id="@+id/viewNotes" style="@style/Action" android:text="View or erase notes and reminders" />
+<TextView style="@style/Label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="PRIVACY" />
+<TextView style="@style/Field" android:text="Your messages, attachments and (if allowed) screen content are sent to Google Gemini, or to the other provider if you turn that on. Weather requests go to Open-Meteo. Your voice is handled by your phone's speech service. Keys are encrypted with Android Keystore. Chat history is kept only in memory." />
+<Button android:id="@+id/clearChat" style="@style/Action" android:text="Clear conversation" />
+<Button android:id="@+id/eraseAll" style="@style/Action" android:text="Erase all ELSA data" />
+<Button android:id="@+id/save" style="@style/Action" android:text="Save settings" />
+</LinearLayout>
+</ScrollView>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">ELSA AI</string>
+    <string name="accessibility_description">Lets ELSA read what is on screen, tap, scroll, type and navigate when you ask. When screen control is used, visible text or a screenshot is sent to Google Gemini. ELSA asks before actions according to your safety setting.</string>
+    <string name="hint_message">Message ELSA…</string>
+    <string name="send">Send</string>
+    <string name="stop">Stop</string>
+    <string name="settings">Settings</string>
+    <string name="attach">+ File</string>
+    <string name="mic">Voice input</string>
+</resources>

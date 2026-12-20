@@ -1,0 +1,9 @@
+<resources>
+    <color name="bg">#0A0818</color>
+    <color name="panel">#17132E</color>
+    <color name="purple">#8B5CF6</color>
+    <color name="blue">#3B82F6</color>
+    <color name="cyan">#22D3EE</color>
+    <color name="text">#F1EEFF</color>
+    <color name="muted">#9A93BD</color>
+</resources>
